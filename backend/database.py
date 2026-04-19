@@ -10,10 +10,13 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 
 engine = create_engine(
     DATABASE_URL,
-    echo=True,        # logs all SQL queries in terminal (good for debugging)
-    pool_pre_ping=True  # checks connection is alive before using it
+    echo=False,
+    pool_pre_ping=True,
+    pool_size=20,          # maintain 20 connections
+    max_overflow=30,       # allow 30 extra under load
+    pool_timeout=30,       # wait 30s before giving up
+    pool_recycle=1800,     # recycle connections every 30 mins
 )
-
 
 SessionLocal = sessionmaker(
     autocommit=False,
