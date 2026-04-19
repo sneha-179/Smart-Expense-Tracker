@@ -46,10 +46,10 @@ http://127.0.0.1:8000/docs
 
 ## Environment Variables
 DATABASE_URL=mysql+pymysql://root:Sneha%400033@localhost:3306/Expense_tracker
-SECRET_KEY=76b5c52594c647b27732d465808de983664435f72474bcdd43e9661f03196298
+SECRET_KEY=your-secret-key-here
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=30
-GEMINI_API_KEY=AIzaSyA2zjIgt7mtNERla7rpLW7lNRK9LNWwo3w
+GEMINI_API_KEY=your-gemini-api-key-here
 
 Get a free Gemini API key at https://aistudio.google.com
 
