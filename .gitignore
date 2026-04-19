@@ -1,14 +1,7 @@
-# environment
 .venv/
 __pycache__/
 *.pyc
-
-# secrets — never upload this!
 .env
-
-# VS Code
-.vscode/
-
-# database
-*.db
+.pytest_cache/
+error.txt
 *.sqlite

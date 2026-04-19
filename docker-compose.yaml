@@ -1,0 +1,42 @@
+services:
+
+  db:
+    image: mysql:8.0
+    container_name: expense_tracker_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: "Sneha@0033"
+      MYSQL_DATABASE: expense_tracker
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -pSneha@0033"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 40s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: expense_tracker_backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: "mysql+pymysql://root:Sneha%400033@db:3306/expense_tracker"
+      SECRET_KEY: "4f8b2c1a9d3e7f6b5c4a2d1e8f3b7c9a4d2e6f1b8c5a3d7e9f2b4c6a1d3e5f7b"
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 30
+      GEMINI_API_KEY: "your-gemini-api-key-here"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+
+volumes:
+  mysql_data:

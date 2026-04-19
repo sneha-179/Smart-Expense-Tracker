@@ -3,7 +3,22 @@ from fastapi.middleware.cors import CORSMiddleware
 import models
 from database import engine
 from routers import users, categories, transactions
+import time
+import sqlalchemy.exc
 
+def wait_for_db(max_retries=10):
+    for attempt in range(max_retries):
+        try:
+            # Try to connect to the database
+            with engine.connect():
+                print("Database connection successful!")
+                return
+        except sqlalchemy.exc.OperationalError:
+            print(f"Database connection failed (attempt {attempt + 1}/{max_retries}")
+            time.sleep(3)  # Wait before retrying
+    raise Exception("Could not connect to the database after multiple attempts")
+
+wait_for_db()
 
 # CREATE ALL TABLES IN MYSQL
 models.Base.metadata.create_all(bind=engine)
