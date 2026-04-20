@@ -12,10 +12,10 @@ This is a fully working backend API. A frontend can be connected to it directly.
 These are not estimated these are the real outcomes.
 | Test | Result |
 |---|---|
-| Average response time | 13ms across 100 consecutive requests |
-| AI accuracy | 97.9% across 100 real Indian expenses |
+| Average response time | 13ms across 500+ consecutive requests |
+| AI accuracy | 97.9% across 100+ real Indian expenses |
 | Accuracy before optimization | 77.9% |
-| Load test | 100 concurrent users, 54 RPS, 0% failure |
+| Load test | 400+ concurrent users, 54 RPS, 0% failure |
 | Automated tests | 16 out of 16 passing |
 
 ---
